@@ -1,0 +1,304 @@
+{
+  "cuadros": [
+    {
+      "id": "sorolla-paseo",
+      "archivo": "img/cuadros/sorolla-paseo.jpg",
+      "titulo": "Paseo a orillas del mar",
+      "autor": "Joaquín Sorolla",
+      "anio": "1909",
+      "orientacion": "vertical",
+      "frase": "Son la mujer y la hija mayor del pintor, paseando por la playa de Valencia. La brisa del mar hincha el velo y los vestidos blancos.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_Strolling_along_the_Seashore_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "sorolla-chicos-playa",
+      "archivo": "img/cuadros/sorolla-chicos-playa.jpg",
+      "titulo": "Chicos en la playa",
+      "autor": "Joaquín Sorolla",
+      "anio": "1910",
+      "orientacion": "horizontal",
+      "frase": "Tres niños toman el sol tumbados en la orilla. Sorolla era un maestro pintando la luz del Mediterráneo sobre la piel mojada.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_-_Chicos_en_la_playa.jpg"
+    },
+    {
+      "id": "sorolla-bata-rosa",
+      "archivo": "img/cuadros/sorolla-bata-rosa.jpg",
+      "titulo": "La bata rosa",
+      "autor": "Joaquín Sorolla",
+      "anio": "1916",
+      "orientacion": "vertical",
+      "frase": "Dos jóvenes se cambian a la sombra de una caseta, después del baño. La luz de la playa se cuela entre las telas.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Pink_Robe._After_the_Bath_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "sorolla-vela",
+      "archivo": "img/cuadros/sorolla-vela.jpg",
+      "titulo": "Cosiendo la vela",
+      "autor": "Joaquín Sorolla",
+      "anio": "1896",
+      "orientacion": "horizontal",
+      "frase": "Unos pescadores remiendan una gran vela blanca a la sombra de una parra. El sol se filtra entre las hojas y salpica la tela.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Cosiendo_la_vela.jpg"
+    },
+    {
+      "id": "sorolla-caballo",
+      "archivo": "img/cuadros/sorolla-caballo.jpg",
+      "titulo": "El baño del caballo",
+      "autor": "Joaquín Sorolla",
+      "anio": "1909",
+      "orientacion": "horizontal",
+      "frase": "Un muchacho lleva a bañar un caballo blanco en la playa de la Malvarrosa, en Valencia. Las sábanas blancas brillan al sol.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_The_Horse%E2%80%99s_Bath_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "sorolla-saliendo-bano",
+      "archivo": "img/cuadros/sorolla-saliendo-bano.jpg",
+      "titulo": "Saliendo del baño",
+      "autor": "Joaquín Sorolla",
+      "anio": "1915",
+      "orientacion": "horizontal",
+      "frase": "Una mujer envuelve a un niño en una sábana blanca al salir del agua. Al fondo, las barcas de pesca de la playa de Valencia.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_After_Bathing_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "goya-floreras",
+      "archivo": "img/cuadros/goya-floreras.jpg",
+      "titulo": "Las floreras",
+      "autor": "Francisco de Goya",
+      "anio": "1786",
+      "orientacion": "vertical",
+      "frase": "Una dama recibe una flor de manos de una niña, mientras un campesino esconde un conejo a su espalda. Representa la primavera.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Las_floreras.jpg"
+    },
+    {
+      "id": "velazquez-baltasar",
+      "archivo": "img/cuadros/velazquez-baltasar.jpg",
+      "titulo": "El príncipe Baltasar Carlos, a caballo",
+      "autor": "Diego Velázquez",
+      "anio": "1635",
+      "orientacion": "vertical",
+      "frase": "El príncipe, que tenía unos seis años, monta su caballito al galope. Al fondo se ve la sierra de Madrid, con sus cumbres nevadas.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez,_Diego_Rodr%C3%ADguez_de_Silva_y_-_The_Infante_Baltasar_Carlos_on_Horseback_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "goya-gallina-ciega",
+      "archivo": "img/cuadros/goya-gallina-ciega.jpg",
+      "titulo": "La gallina ciega",
+      "autor": "Francisco de Goya",
+      "anio": "1789",
+      "orientacion": "horizontal",
+      "frase": "Unos jóvenes juegan en corro junto al río Manzanares. El del centro lleva los ojos vendados y un cucharón en la mano.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:La_gallina_ciega_(Goya).jpg"
+    },
+    {
+      "id": "goya-quitasol",
+      "archivo": "img/cuadros/goya-quitasol.jpg",
+      "titulo": "El quitasol",
+      "autor": "Francisco de Goya",
+      "anio": "1777",
+      "orientacion": "horizontal",
+      "frase": "Un joven protege del sol a una muchacha con una sombrilla verde. Goya lo pintó como modelo para un tapiz del palacio de El Pardo.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:El_Quitasol_(Goya).jpg"
+    },
+    {
+      "id": "goya-vendimia",
+      "archivo": "img/cuadros/goya-vendimia.jpg",
+      "titulo": "La vendimia",
+      "autor": "Francisco de Goya",
+      "anio": "1786",
+      "orientacion": "vertical",
+      "frase": "Un caballero ofrece uvas a una dama mientras una campesina lleva al hombro una cesta llena. Es una alegoría del otoño.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_-_La_vendimia_o_El_Oto%C3%B1o_(1786).jpg"
+    },
+    {
+      "id": "goya-cacharrero",
+      "archivo": "img/cuadros/goya-cacharrero.jpg",
+      "titulo": "El cacharrero",
+      "autor": "Francisco de Goya",
+      "anio": "1779",
+      "orientacion": "vertical",
+      "frase": "Un vendedor valenciano ofrece platos y jarras en plena calle, mientras pasa por detrás un carruaje elegante.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:El_cacharrero.jpg"
+    },
+    {
+      "id": "goya-cometa",
+      "archivo": "img/cuadros/goya-cometa.jpg",
+      "titulo": "La cometa",
+      "autor": "Francisco de Goya",
+      "anio": "1778",
+      "orientacion": "horizontal",
+      "frase": "Un grupo de jóvenes hace volar una cometa en el campo. Era uno de los entretenimientos favoritos de los días de fiesta.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:La_cometa.jpg"
+    },
+    {
+      "id": "murillo-uvas-melon",
+      "archivo": "img/cuadros/murillo-uvas-melon.jpg",
+      "titulo": "Niños comiendo uvas y melón",
+      "autor": "Bartolomé Esteban Murillo",
+      "anio": "h. 1650",
+      "orientacion": "vertical",
+      "frase": "Dos niños de Sevilla dan buena cuenta de un melón y un racimo de uvas. Murillo pintó muchas escenas así, llenas de gracia.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Bartolom%C3%A9_Esteban_Perez_Murillo_-_Grape_and_Melon_Eaters.jpg"
+    },
+    {
+      "id": "murillo-pajarito",
+      "archivo": "img/cuadros/murillo-pajarito.jpg",
+      "titulo": "La Sagrada Familia del pajarito",
+      "autor": "Bartolomé Esteban Murillo",
+      "anio": "h. 1650",
+      "orientacion": "horizontal",
+      "frase": "El Niño enseña un pajarito a un perrillo blanco, ante la mirada de san José y la Virgen. Una escena de familia, sencilla y tierna.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_del_pajarito_(Murillo).jpg"
+    },
+    {
+      "id": "zurbaran-casilda",
+      "archivo": "img/cuadros/zurbaran-casilda.jpg",
+      "titulo": "Santa Casilda",
+      "autor": "Francisco de Zurbarán",
+      "anio": "h. 1635",
+      "orientacion": "vertical",
+      "frase": "Cuenta la leyenda que la santa llevaba pan escondido a los presos y que, al ser descubierta, el pan se convirtió en rosas.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Santa_Casilda.jpg"
+    },
+    {
+      "id": "greco-toledo",
+      "archivo": "img/cuadros/greco-toledo.jpg",
+      "titulo": "Vista de Toledo",
+      "autor": "El Greco",
+      "anio": "h. 1600",
+      "orientacion": "vertical",
+      "frase": "El Greco vivió en Toledo casi cuarenta años. Aquí pinta la ciudad en lo alto del cerro, bajo un cielo de tormenta.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:El_Greco_-_View_of_Toledo_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "rusinol-aranjuez",
+      "archivo": "img/cuadros/rusinol-aranjuez.jpg",
+      "titulo": "Jardín de Aranjuez",
+      "autor": "Santiago Rusiñol",
+      "anio": "Finales del siglo XIX",
+      "orientacion": "horizontal",
+      "frase": "Rusiñol recorrió España pintando jardines, y los de Aranjuez eran de sus preferidos. Este cuadro viajó lejos: hoy está en un museo de Buenos Aires.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Jardin_de_Aranjuez_-_Santiago_Rusi%C3%B1ol.jpg"
+    },
+    {
+      "id": "vermeer-lechera",
+      "archivo": "img/cuadros/vermeer-lechera.jpg",
+      "titulo": "La lechera",
+      "autor": "Johannes Vermeer",
+      "anio": "h. 1658",
+      "orientacion": "vertical",
+      "frase": "Una criada vierte la leche con todo cuidado junto a la ventana. Fíjese en el pan: parece que se pudiera coger.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "monet-amapolas",
+      "archivo": "img/cuadros/monet-amapolas.jpg",
+      "titulo": "Amapolas",
+      "autor": "Claude Monet",
+      "anio": "1873",
+      "orientacion": "horizontal",
+      "frase": "La mujer y el hijo del pintor pasean entre amapolas cerca de París. Monet pintaba al aire libre, para atrapar la luz del momento.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "monet-sombrilla",
+      "archivo": "img/cuadros/monet-sombrilla.jpg",
+      "titulo": "Mujer con sombrilla",
+      "autor": "Claude Monet",
+      "anio": "1875",
+      "orientacion": "vertical",
+      "frase": "Camille, la esposa de Monet, y su hijo Jean, en lo alto de una loma un día de viento. Casi se oye la hierba moverse.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son,_1875,_NGA_61379.jpg"
+    },
+    {
+      "id": "monet-puente",
+      "archivo": "img/cuadros/monet-puente.jpg",
+      "titulo": "El puente japonés",
+      "autor": "Claude Monet",
+      "anio": "1899",
+      "orientacion": "vertical",
+      "frase": "El estanque de nenúfares del jardín de Monet en Giverny. Él mismo lo diseñó y lo pintó cientos de veces.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Bridge_over_a_Pond_of_Water_Lilies_MET_DT1854.jpg"
+    },
+    {
+      "id": "renoir-moulin",
+      "archivo": "img/cuadros/renoir-moulin.jpg",
+      "titulo": "Baile en el Moulin de la Galette",
+      "autor": "Pierre-Auguste Renoir",
+      "anio": "1876",
+      "orientacion": "horizontal",
+      "frase": "Una tarde de domingo de baile al aire libre en Montmartre, en París. El sol se filtra entre los árboles y salpica de luz los vestidos.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Google_Art_ProjectFXD.jpg"
+    },
+    {
+      "id": "renoir-remeros",
+      "archivo": "img/cuadros/renoir-remeros.jpg",
+      "titulo": "El almuerzo de los remeros",
+      "autor": "Pierre-Auguste Renoir",
+      "anio": "1881",
+      "orientacion": "horizontal",
+      "frase": "Unos amigos comen y charlan en la terraza de un restaurante a orillas del Sena. La joven del perrito se casó después con el pintor.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "vangogh-girasoles",
+      "archivo": "img/cuadros/vangogh-girasoles.jpg",
+      "titulo": "Los girasoles",
+      "autor": "Vincent van Gogh",
+      "anio": "1888",
+      "orientacion": "vertical",
+      "frase": "Van Gogh pintó estos girasoles para alegrar la habitación de su amigo Gauguin, que iba a visitarle en Arlés.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_(1888,_National_Gallery_London).jpg"
+    },
+    {
+      "id": "vangogh-noche-estrellada",
+      "archivo": "img/cuadros/vangogh-noche-estrellada.jpg",
+      "titulo": "La noche estrellada",
+      "autor": "Vincent van Gogh",
+      "anio": "1889",
+      "orientacion": "horizontal",
+      "frase": "Un cielo lleno de remolinos y estrellas sobre un pueblo dormido. Van Gogh lo pintó de memoria, mirando por su ventana al amanecer.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "vangogh-dormitorio",
+      "archivo": "img/cuadros/vangogh-dormitorio.jpg",
+      "titulo": "El dormitorio en Arlés",
+      "autor": "Vincent van Gogh",
+      "anio": "1889",
+      "orientacion": "horizontal",
+      "frase": "La habitación del pintor, con su cama de madera, dos sillas de anea y sus cuadros en la pared. Le gustaba tanto que la pintó tres veces.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Van_Gogh%27s_Bedroom_in_Arles_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "vangogh-almendro",
+      "archivo": "img/cuadros/vangogh-almendro.jpg",
+      "titulo": "Almendro en flor",
+      "autor": "Vincent van Gogh",
+      "anio": "1890",
+      "orientacion": "horizontal",
+      "frase": "Van Gogh lo pintó para celebrar el nacimiento de su sobrino. Las flores blancas del almendro anuncian la primavera.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Almond_blossom_-_Google_Art_Project.jpg"
+    },
+    {
+      "id": "cezanne-manzanas",
+      "archivo": "img/cuadros/cezanne-manzanas.jpg",
+      "titulo": "Manzanas y naranjas",
+      "autor": "Paul Cézanne",
+      "anio": "h. 1899",
+      "orientacion": "horizontal",
+      "frase": "Fruta, una jarra de flores y un mantel blanco. Cézanne decía que quería asombrar a París con una manzana.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Pommes_et_oranges_-_Paul_C%C3%A9zanne.jpg"
+    },
+    {
+      "id": "seurat-grande-jatte",
+      "archivo": "img/cuadros/seurat-grande-jatte.jpg",
+      "titulo": "Tarde de domingo en la isla de la Grande Jatte",
+      "autor": "Georges Seurat",
+      "anio": "1886",
+      "orientacion": "horizontal",
+      "frase": "Parisinos de paseo junto al río un domingo. Mírelo de cerca: está pintado con miles de puntitos de color.",
+      "fuente": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_Un_dimanche_apr%C3%A8s-midi_%C3%A0_l%27%C3%AEle_de_la_Grande_Jatte.jpg"
+    }
+  ]
+}

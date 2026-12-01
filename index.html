@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Que ni pintado</title>
+  <meta name="description" content="Rompecabezas de cuadros célebres. Recompóngalos pieza a pieza, a su ritmo.">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/png/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/png/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#F4ECDD">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Que ni pintado">
+  <link rel="preload" href="fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <!-- INICIO -->
+    <section id="pantalla-inicio" class="pantalla pantalla-inicio" aria-labelledby="titulo-app">
+      <div class="inicio-centro">
+        <img class="logo-inicio" src="icons/logo.svg" alt="" width="200" height="200">
+        <h1 id="titulo-app" class="titulo-app" tabindex="-1">Que ni pintado</h1>
+        <p class="lema">Recomponga cuadros célebres, pieza a pieza y a su ritmo.</p>
+      </div>
+      <div class="acciones">
+        <button type="button" class="boton boton-principal" id="btn-jugar" disabled>Jugar</button>
+      </div>
+      <p class="aviso-carga" id="aviso-carga" role="status"></p>
+    </section>
+
+    <!-- ROMPECABEZAS -->
+    <section id="pantalla-juego" class="pantalla pantalla-juego" hidden aria-labelledby="progreso">
+      <header class="barra">
+        <button type="button" class="boton-discreto" id="btn-salir">Inicio</button>
+        <h2 class="progreso" id="progreso" tabindex="-1">Cuadro 1 de 3</h2>
+        <span class="barra-equilibrio" aria-hidden="true"></span>
+      </header>
+      <p class="instruccion" id="instruccion">Toque una pieza y después su hueco, o arrástrela.</p>
+
+      <div class="mesa" id="mesa">
+        <div class="tablero" id="tablero">
+          <div class="lienzo" id="lienzo">
+            <img class="guia" id="guia" alt="" draggable="false">
+          </div>
+        </div>
+        <img class="vista" id="vista" alt="" draggable="false">
+      </div>
+
+      <div class="acciones-juego">
+        <button type="button" class="boton boton-secundario" id="btn-ver">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+          <span>Ver el cuadro</span>
+        </button>
+        <button type="button" class="boton boton-secundario" id="btn-ayuda">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Una ayuda</span>
+        </button>
+      </div>
+      <p class="solo-lectores" id="aviso" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- CUADRO TERMINADO -->
+    <section id="pantalla-obra" class="pantalla pantalla-obra" hidden aria-labelledby="felicitacion">
+      <p class="progreso-obra" id="progreso-obra"></p>
+      <h2 class="felicitacion" id="felicitacion" tabindex="-1">¡Que ni pintado!</h2>
+      <figure class="obra">
+        <div class="marco"><img id="obra-img" alt=""></div>
+        <figcaption class="ficha">
+          <h3 class="obra-titulo" id="obra-titulo"></h3>
+          <p class="obra-autor" id="obra-autor"></p>
+          <p class="obra-frase" id="obra-frase"></p>
+        </figcaption>
+      </figure>
+      <div class="acciones">
+        <button type="button" class="boton boton-principal" id="btn-siguiente">Siguiente cuadro</button>
+      </div>
+    </section>
+
+    <!-- FINAL DE LA RONDA -->
+    <section id="pantalla-final" class="pantalla pantalla-final" hidden aria-labelledby="titulo-final">
+      <img class="logo-final" src="icons/logo-transparente.svg" alt="" width="160" height="160">
+      <h1 class="titulo-final" id="titulo-final" tabindex="-1">¡Enhorabuena!</h1>
+      <p class="subtitulo">Ha recompuesto los tres cuadros de hoy.</p>
+      <ul class="resumen" id="resumen"></ul>
+      <div class="acciones">
+        <button type="button" class="boton boton-principal" id="btn-otra">Jugar otra vez</button>
+        <button type="button" class="boton boton-secundario" id="btn-volver">Volver al inicio</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="ronda.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

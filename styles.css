@@ -1,0 +1,504 @@
+/* ===== Fuentes (locales, para funcionar sin conexión) ===== */
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ===== Colores y medidas ===== */
+:root {
+  color-scheme: light;
+  --crema: #F4ECDD;         /* fondo general (el del logo) */
+  --papel: #FBF7EF;         /* superficies claras, filo de las piezas */
+  --azul: #1F4E79;          /* botones principales y selección; 8,0:1 con texto crema */
+  --azul-osc: #163A5B;
+  --verde: #5E7D4F;
+  --ocre: #C9973A;          /* solo adornos y bordes */
+  --terracota: #B5523B;     /* adornos */
+  --terracota-osc: #94402D; /* texto en terracota: 5,6:1 sobre crema */
+  --madera: #7A5530;        /* marco del tablero */
+  --madera-osc: #5E401F;
+  --negro: #2A231D;         /* texto principal: 13,5:1 sobre crema */
+  --texto-suave: #5A4F44;   /* texto secundario: 6,8:1 sobre crema */
+  --lienzo: #EADFCB;        /* fondo de los huecos */
+
+  --t-pieza: 650ms;         /* encajar */
+  --t-lenta: 700ms;
+  --t-media: 400ms;
+  --curva: cubic-bezier(.4, 0, .2, 1);
+
+  --gutter: 16px;
+  font-size: 20px; /* tamaño base: 1rem = 20 px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-pieza: 0ms; --t-lenta: 0ms; --t-media: 0ms; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--crema);
+  color: var(--negro);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+button { font: inherit; color: inherit; }
+img { display: block; }
+
+[hidden] { display: none !important; }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 4px solid var(--azul);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+/* Los títulos reciben el foco solo para guiar al lector de pantalla: sin recuadro */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+.solo-lectores {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Estructura de pantallas ===== */
+#app {
+  max-width: 64rem;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(var(--gutter), env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(var(--gutter), env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+
+.pantalla {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  opacity: 1;
+  transition: opacity var(--t-media) var(--curva);
+}
+.pantalla.saliendo,
+.pantalla.entrando { opacity: 0; }
+
+/* ===== Botones ===== */
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  width: 100%;
+  min-height: 64px;
+  padding: .5rem 1.1rem;
+  border-radius: 16px;
+  border: 3px solid transparent;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-media) var(--curva), opacity var(--t-media) var(--curva);
+}
+.boton svg { flex: none; }
+.boton-principal { background: var(--azul); color: var(--crema); min-height: 72px; font-size: 1.25rem; }
+.boton-principal:hover { background: var(--azul-osc); }
+.boton-principal:disabled { opacity: .55; cursor: default; }
+.boton-secundario { background: var(--papel); color: var(--azul); border-color: var(--azul); }
+.boton-secundario:hover { background: #EFE6D6; }
+.boton-secundario:disabled { opacity: .5; cursor: default; }
+
+.boton-discreto {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--azul);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+  min-height: 60px;
+  min-width: 60px;
+  padding: .3rem .5rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.boton-discreto:hover { color: var(--azul-osc); }
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 26rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== Inicio ===== */
+.pantalla-inicio { justify-content: center; text-align: center; gap: 2.2rem; }
+.inicio-centro { display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+.logo-inicio { width: min(48vw, 210px); height: auto; margin-bottom: .6rem; filter: drop-shadow(0 3px 8px rgba(42, 35, 29, .14)); }
+.titulo-app {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.lema { margin: 0; color: var(--texto-suave); max-width: 20em; font-size: 1.15rem; }
+.aviso-carga { margin: 0; text-align: center; color: var(--texto-suave); min-height: 1em; }
+
+/* ===== Rompecabezas ===== */
+.pantalla-juego { gap: .5rem; }
+
+.barra {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin: -.3rem -.4rem 0;
+}
+.barra .boton-discreto { justify-self: start; }
+.progreso {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.instruccion {
+  margin: -.2rem 0 .2rem;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.mesa {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.mesa.preparando { visibility: hidden; }
+
+/* El marco de madera con el lienzo dentro */
+.tablero {
+  position: absolute;
+  left: 0; top: 0;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #8C6439, var(--madera) 45%, var(--madera-osc));
+  box-shadow: 0 6px 18px rgba(42, 35, 29, .22), inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+.lienzo {
+  position: absolute;
+  overflow: hidden;
+  background: var(--lienzo);
+  box-shadow: inset 0 0 0 1px rgba(42, 35, 29, .35);
+}
+.guia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .18;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Los huecos: rectángulos de línea discontinua */
+.hueco {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 2px dashed rgba(94, 64, 31, .6);
+  border-radius: 4px;
+  background: transparent;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-media) var(--curva), border-color var(--t-media) var(--curva);
+}
+.mesa.con-elegida .hueco:not(:disabled) { cursor: pointer; border-color: rgba(31, 78, 121, .75); }
+@media (hover: hover) {
+  .mesa.con-elegida .hueco:not(:disabled):hover { background: rgba(31, 78, 121, .12); }
+}
+.hueco:disabled { border-color: transparent; }
+.hueco:focus-visible { outline-offset: -6px; border-radius: 4px; }
+
+/* Las piezas */
+.pieza {
+  position: absolute;
+  left: 0; top: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--lienzo);
+  background-repeat: no-repeat;
+  transform-origin: 0 0;
+  box-shadow: 0 0 0 2px var(--papel), 0 4px 10px rgba(42, 35, 29, .30);
+  cursor: grab;
+  touch-action: none;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition:
+    transform var(--t-pieza) var(--curva),
+    box-shadow var(--t-media) var(--curva),
+    border-radius var(--t-lenta) var(--curva);
+}
+.pieza.elegida {
+  z-index: 20;
+  box-shadow: 0 0 0 4px var(--papel), 0 0 0 11px var(--azul), 0 14px 26px rgba(42, 35, 29, .38);
+}
+.pieza.arrastrando {
+  z-index: 50;
+  cursor: grabbing;
+  transition: box-shadow var(--t-media) var(--curva);
+  box-shadow: 0 0 0 3px var(--papel), 0 0 0 7px var(--azul), 0 16px 30px rgba(42, 35, 29, .40);
+}
+.pieza.volando { z-index: 45; }
+.pieza.colocada {
+  z-index: 5;
+  cursor: default;
+  box-shadow: 0 0 0 1px rgba(251, 247, 239, .6);
+}
+.pieza:focus-visible { outline: 4px solid var(--azul); outline-offset: 5px; }
+
+/* Cuadro completo: desaparecen las líneas entre piezas */
+.mesa.completo .pieza.colocada { box-shadow: 0 0 0 0 rgba(251, 247, 239, 0); border-radius: 0; }
+
+/* «Ver el cuadro»: el cuadro entero aparece sobre el tablero unos segundos */
+.vista {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-lenta) var(--curva);
+}
+.vista.visible { opacity: 1; }
+
+.acciones-juego {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.acciones-juego .boton { font-size: 1.05rem; padding: .4rem .6rem; }
+
+/* Si el rompecabezas no cabe entero (pantallas muy pequeñas): sin instrucción, y los botones
+   de ayuda quedan fijos abajo mientras se desplaza la pantalla. */
+.pantalla-juego.compacta .instruccion { display: none; }
+.pantalla-juego.desborda .acciones-juego {
+  position: sticky;
+  bottom: 0;
+  z-index: 60;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
+  background: var(--crema);
+  box-shadow: 0 -8px 14px -10px rgba(42, 35, 29, .35);
+}
+
+/* ===== Cuadro terminado ===== */
+.pantalla-obra { align-items: center; text-align: center; gap: .8rem; }
+.progreso-obra { margin: 0; color: var(--texto-suave); }
+.felicitacion {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--terracota-osc);
+  text-wrap: balance;
+}
+.obra {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+.marco {
+  padding: 10px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #8C6439, var(--madera) 45%, var(--madera-osc));
+  box-shadow: 0 8px 22px rgba(42, 35, 29, .25);
+  max-width: 100%;
+}
+.marco img {
+  max-width: 100%;
+  max-height: 48vh;
+  max-height: 48dvh;
+  width: auto;
+  height: auto;
+  box-shadow: inset 0 0 0 1px rgba(42, 35, 29, .35);
+}
+.ficha { display: flex; flex-direction: column; gap: .25rem; max-width: 34rem; }
+.obra-titulo {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+.obra-autor { margin: 0; color: var(--texto-suave); font-size: 1.1rem; }
+.obra-frase { margin: .4rem 0 0; font-size: 1.1rem; line-height: 1.45; text-wrap: pretty; }
+.pantalla-obra .acciones { margin-top: auto; padding-top: .4rem; }
+
+/* ===== Final de la ronda ===== */
+.pantalla-final { align-items: center; text-align: center; gap: 1rem; }
+.logo-final { width: 104px; height: auto; margin: 0 0 -.6rem; }
+.titulo-final {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--terracota-osc);
+}
+.subtitulo { margin: 0; font-size: 1.15rem; }
+.resumen {
+  list-style: none;
+  width: 100%;
+  margin: .4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.resumen li {
+  flex: 0 1 calc((100% - 28px) / 3);
+  max-width: 12rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.resumen .mini-marco {
+  padding: 6px;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #8C6439, var(--madera) 45%, var(--madera-osc));
+  box-shadow: 0 4px 10px rgba(42, 35, 29, .2);
+}
+.resumen .mini-marco { max-width: 100%; }
+.resumen img { height: auto; max-height: 104px; width: auto; max-width: 100%; }
+.pantalla-final .acciones { margin-top: auto; padding-top: .6rem; }
+
+/* ===== Pantallas bajas: se quita la instrucción para dejar sitio al tablero ===== */
+@media (max-height: 740px) {
+  .instruccion { display: none; }
+}
+
+/* ===== Pantallas bajas: sin logo en la pantalla final ===== */
+@media (max-height: 700px) {
+  .logo-final { display: none; }
+}
+
+/* ===== Móviles ===== */
+@media (max-width: 420px) {
+  .acciones-juego .boton svg { display: none; }
+}
+@media (max-width: 380px) {
+  :root { --gutter: 12px; }
+  .progreso { font-size: 1.1rem; }
+  .acciones-juego .boton { font-size: 1rem; }
+}
+
+/* ===== Móvil en horizontal: botones a la derecha ===== */
+@media (orientation: landscape) and (max-height: 560px) {
+  #app { max-width: none; }
+  .pantalla-juego {
+    display: grid;
+    grid-template-columns: 1fr minmax(10rem, 12rem);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 16px;
+    row-gap: .5rem;
+  }
+  .pantalla-juego .barra { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; justify-items: center; margin: 0; }
+  .pantalla-juego .barra .boton-discreto { justify-self: center; }
+  .barra-equilibrio { display: none; }
+  .pantalla-juego .mesa { grid-column: 1; grid-row: 1 / 4; }
+  .acciones-juego { grid-column: 2; grid-row: 3; grid-template-columns: 1fr; }
+  .instruccion { display: none; }
+
+  .pantalla-inicio { gap: 1.2rem; }
+  .logo-inicio { width: 120px; }
+
+  /* Cuadro terminado: la imagen a la izquierda; mensaje, ficha y botón a la derecha */
+  .pantalla-obra {
+    display: grid;
+    grid-template-columns: auto minmax(14rem, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "img prog" "img fel" "img ficha" "img acc";
+    column-gap: 1.6rem;
+    row-gap: .3rem;
+    align-items: start;
+    text-align: left;
+  }
+  .obra { display: contents; }
+  .marco { grid-area: img; align-self: center; }
+  .marco img { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); max-width: 52vw; }
+  .progreso-obra { grid-area: prog; }
+  .felicitacion { grid-area: fel; font-size: 1.6rem; margin-bottom: .5rem; }
+  .ficha { grid-area: ficha; }
+  .obra-frase { font-size: 1rem; }
+  .pantalla-obra .acciones { grid-area: acc; margin: 0; padding-top: .4rem; }
+
+  .logo-final { display: none; }
+  .pantalla-final { gap: .6rem; }
+  .resumen img { max-height: 84px; }
+  .pantalla-final .acciones { flex-direction: row; max-width: 40rem; }
+}
+
+/* ===== Tableta y ordenador ===== */
+@media (min-width: 700px) and (min-height: 700px) {
+  :root { font-size: 22px; }
+  #app { padding-top: 24px; padding-bottom: 32px; }
+  .pantalla { gap: 1.2rem; }
+  .pantalla-juego { gap: .7rem; }
+  .acciones-juego { max-width: 34rem; width: 100%; margin: 0 auto; }
+  .resumen img { max-height: 140px; }
+  .logo-final { width: 120px; }
+  .marco img { max-height: 52vh; max-height: 52dvh; }
+}
